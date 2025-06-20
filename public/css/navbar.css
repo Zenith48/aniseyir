@@ -1,0 +1,221 @@
+/* Navbar Stilleri */
+.main-navbar .container{
+    z-index: 9999;
+   
+
+}
+.navbar-dark{
+    height: 10vh;
+ 
+    
+}
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-logo {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+.navbar-brand span {
+    font-size: 1.25rem;
+    vertical-align: middle;
+}
+
+
+
+.navbar-light {
+    margin: 0 auto;
+    padding: 0 auto;
+    background-color: var(--card-bg) !important;
+
+}
+
+.form-control{
+    max-width: 50vh;
+    border: 1px solid #D84040;
+}
+
+.search-form input{
+    color: var(--primary-color) !important;
+}
+.navbar-dark {
+    background-color: var(--darker-color) !important;
+}
+
+.social-links-nav{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    padding: 0 0.2rem;
+    transition: color 0.3s ease;
+    gap: 1rem;
+    padding: 0 1rem;
+}
+
+.fa-discord{
+    padding-left: 0.4rem;
+}
+
+.alphabet-navbar{
+    z-index: 9998;
+}
+.alphabet-nav {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--card-bg);
+    padding: 0;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.alphabet-nav .nav-link {
+    color: var(--primary-color);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.alphabet-nav .nav-link:hover {
+    color: var(--accent-color);
+    background-color: var(--hover-color);
+    border-radius: 4px;
+}
+
+.search-form {
+    width: 300px;
+    margin-left: auto;
+    position: relative;
+    z-index: 9999;
+}
+
+.search-dropdown {
+    z-index: 9999;
+}
+
+.navbar-nav .nav-item {
+    margin: 0 0.5rem;
+}
+
+/* Mobil navbar overlay */
+.navbar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+@media (max-width: 991px) {
+    .search-form {
+        width: 100%;
+        margin: 1rem 0;
+    }
+    
+    .social-links-nav {
+        margin: 1rem 0;
+    }
+
+    .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        padding: 1rem;
+        border-radius: 0 0 12px 12px;
+        background-color: var(--darker-color);
+    }
+
+    .navbar-collapse.show + .navbar-overlay {
+        display: block;
+    }
+
+    /* Açık tema için overlay ve navbar düzenlemeleri */
+    body.light-theme .navbar-collapse {
+        background-color: var(--div-bg) !important;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    body.light-theme .navbar-overlay {
+        background-color: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(2px);
+    }
+}
+
+/* Light tema için navbar stilleri */
+body.light-theme .nav,
+body.light-theme .navbar,
+body.light-theme .navbar-collapse,
+body.light-theme .navbar-nav,
+body.light-theme .nav-item,
+body.light-theme .dropdown-menu {
+    background-color: var(--div-bg) !important;
+    color: var(--light-primary-color) !important;
+}
+
+body.light-theme .alphabet-nav {
+    
+    box-shadow: 0 4px 10px var(--light-bg);
+    background-color: var(--div-bg) !important;
+}
+
+/* Navbar linkleri için açık tema */
+body.light-theme .nav-link,
+body.light-theme .navbar-brand,
+body.light-theme .dropdown-item {
+    color: var(--light-primary-color) !important;
+}
+
+/* Hover efektleri */
+body.light-theme .nav-link:hover,
+body.light-theme .navbar-brand:hover,
+body.light-theme .dropdown-item:hover {
+    background-color: var(--light-bg) !important;
+}
+
+/* Aktif link stilleri */
+body.light-theme .nav-link.active,
+body.light-theme .dropdown-item.active {
+    background-color: var(--light-bg) !important;
+    color: var(--secondary-color) !important;
+}
+
+/* Dropdown menu border ve gölge */
+body.light-theme .dropdown-menu {
+    border-color: rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Açık tema için arama input ve dropdown stilleri */
+body.light-theme .form-control {
+    background-color: var(--light-bg) !important;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: var(--light-primary-color) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .search-form .btn-outline-light {
+    border-color: rgba(0, 0, 0, 0.1) !important;
+    color: var(--light-primary-color) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .search-form .btn-outline-light:hover {
+    background-color: var(--light-bg) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-theme .search-dropdown {
+    background-color: var(--div-bg) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}

@@ -1,0 +1,103 @@
+body{
+    background-color: #333;
+}
+
+/* Admin Dashboard Stilleri */
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* İstatistik Kartları */
+.card-body h2 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Tablo Stilleri */
+.table img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.table th {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Modal Stilleri */
+.modal-lg {
+    max-width: 800px;
+}
+
+.sezon-grup {
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.sezon-grup:hover {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.bolum-grup .input-group {
+    margin-bottom: 8px;
+}
+
+/* Responsive Düzenlemeler */
+@media (max-width: 768px) {
+    .card-body h2 {
+        font-size: 1.5rem;
+    }
+
+    .card-body p {
+        font-size: 0.8rem;
+    }
+
+    .table th, .table td {
+        font-size: 0.9rem;
+    }
+
+    .modal-lg {
+        max-width: 95%;
+        margin: 10px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .input-group > * {
+        margin-bottom: 5px;
+        width: 100% !important;
+    }
+
+    .input-group .btn {
+        width: auto !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-body h2 {
+        font-size: 1.2rem;
+    }
+
+    .table img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .btn-sm {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.75rem;
+    }
+} 

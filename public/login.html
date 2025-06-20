@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon.png">
+    <link rel="shortcut icon" href="assets/img/favicon.png">
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniSeyir - Giriş Yap | Kayıt Ol</title>
+
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ads.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/filter.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/utils.css">
+    <link rel="stylesheet" href="css/watch.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9757436873682602"
+     crossorigin="anonymous"></script>
+     <style>
+        :root {
+            --darker-color: #141414;
+        }
+        
+        .page-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--darker-color);
+        }
+
+        .ad-space {
+            position: fixed;
+            width: 20%;
+            height: 100vh;
+            background-color: var(--darker-color) !important;
+            z-index: 10;
+        }
+
+        .ad-space.right {
+            right: 0;
+            background-color: var(--darker-color) !important;
+        }
+
+        .ad-space.left {
+            left: 0;
+            background-color: var(--darker-color) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper login-page">
+        <!-- Sol Reklam Alanı -->
+        <div class="ad-space left">
+            <div>REKLAM ALANI</div>
+        </div>
+
+        <!-- Ana İçerik -->
+        <div class="main-content">
+          <!-- Ana Navbar -->
+          <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="assets/img/favicon.png" alt="AniSeyir Logo" class="navbar-logo">
+                        <span>AniSeyir</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link " href="index.html">Anasayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="anime.html">Animeler</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="haberler.html">Haberler</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link coming-soon" href="coming-soon.html">Yakında!</a>
+                        </li>
+                        <li class="nav-item">
+                            <div class="social-links-nav">
+                               
+                                <a href="#" class="text-light"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="text-light"><i class="fab fa-discord"></i></a>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="d-flex align-items-center">
+                        
+                        <form class="d-flex search-form">
+                            <input class="form-control me-2" type="search" placeholder="Anime Ara..." aria-label="Arama">
+                            <button class="btn btn-outline-light" type="submit">Ara</button>
+                        </form>
+                        
+                    </div>
+                    <ul  class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a href="#"class="nav-link theme-switch "></a>
+
+                        </li>
+                    </ul>
+                    
+                </div>
+            </div>
+        </nav>
+
+            <!-- Login/Register Form -->
+            <main class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="auth-container">
+                            <!-- Form Seçim Butonları -->
+                            <div class="auth-switcher mb-4">
+                                <button class="auth-switch-btn active" data-form="login">Giriş Yap</button>
+                                <button class="auth-switch-btn" data-form="register">Kayıt Ol</button>
+                            </div>
+
+                            <!-- Giriş Formu -->
+                            <form id="loginForm" class="auth-form">
+                                <div class="mb-3">
+                                    <label for="loginEmail" class="form-label">E-posta</label>
+                                    <input type="email" class="form-control" id="loginEmail" name="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="loginPassword" class="form-label">Şifre</label>
+                                    <input type="password" class="form-control" id="loginPassword" name="password" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+                                <div id="loginMessage" class="mt-3"></div>
+                            </form>
+
+                            <!-- Kayıt Formu -->
+                            <form id="registerForm" class="auth-form d-none">
+                                <div class="mb-3">
+                                    <label for="regUsername" class="form-label">Kullanıcı Adı</label>
+                                    <input type="text" class="form-control" id="regUsername" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regEmail" class="form-label">E-posta</label>
+                                    <input type="email" class="form-control" id="regEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regPassword" class="form-label">Şifre</label>
+                                    <input type="password" class="form-control" id="regPassword" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Kayıt Ol</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="ad-space bot">
+                    <div>REKLAM ALANI</div>
+                </div>
+            </main>
+
+            <!-- Footer -->
+            <footer class="bg-dark text-light mt-5">
+                <!-- Mevcut footer içeriği -->
+            </footer>
+        </div>
+
+        <!-- Sağ Reklam Alanı -->
+        <div class="ad-space right">
+            <div>REKLAM ALANI</div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/theme.js"></script>
+
+    
+    <!-- Firebase CDN'leri -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="data/auth.js"></script>
+    
+    <!-- Add this script before closing body tag -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const authSwitchers = document.querySelectorAll('.auth-switch-btn');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+
+            authSwitchers.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    authSwitchers.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    // Show/hide appropriate form
+                    if (button.getAttribute('data-form') === 'login') {
+                        loginForm.classList.remove('d-none');
+                        registerForm.classList.add('d-none');
+                    } else {
+                        loginForm.classList.add('d-none');
+                        registerForm.classList.remove('d-none');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

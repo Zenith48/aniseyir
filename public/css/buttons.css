@@ -1,0 +1,34 @@
+/* Butonlar */
+.btn-primary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light{
+    color: #D84040;
+    border-color: #D84040;
+}
+
+.btn-outline-light:hover{
+    background-color: #D84040;
+    color:var(--light-color);
+    border-color: #D84040;
+}
+
+.btn-primary:hover {
+    background-color: #D84040;
+    border-color: #D84040;
+    transform: translateY(-2px);
+}
+
+.form-select {
+    background-color: var(--darker-color);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--primary-color);
+}
+
+.form-select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 0.2rem rgba(193, 63, 88, 0.25);
+}

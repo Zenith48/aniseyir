@@ -1,0 +1,95 @@
+{
+    "genel_istatistikler": {
+        "toplam_ziyaret": 15489,
+        "aktif_kullanicilar": 1234,
+        "toplam_anime": 456,
+        "toplam_bolum": 12345
+    },
+    "ziyaretci_istatistikleri": {
+        "gunluk": {
+            "bugun": 2345,
+            "artis_orani": 15,
+            "saatlik_veriler": [
+                {"saat": "00:00", "ziyaretci": 150},
+                {"saat": "04:00", "ziyaretci": 100},
+                {"saat": "08:00", "ziyaretci": 200},
+                {"saat": "12:00", "ziyaretci": 450},
+                {"saat": "16:00", "ziyaretci": 300},
+                {"saat": "20:00", "ziyaretci": 250}
+            ]
+        },
+        "haftalik": {
+            "bu_hafta": 15678,
+            "artis_orani": 8,
+            "gunluk_veriler": [
+                {"gun": "Pzt", "ziyaretci": 2100},
+                {"gun": "Sal", "ziyaretci": 1900},
+                {"gun": "Çar", "ziyaretci": 2300},
+                {"gun": "Per", "ziyaretci": 2800},
+                {"gun": "Cum", "ziyaretci": 2600},
+                {"gun": "Cmt", "ziyaretci": 2400},
+                {"gun": "Paz", "ziyaretci": 1800}
+            ]
+        },
+        "aylik": {
+            "bu_ay": 65432,
+            "artis_orani": 12,
+            "gunluk_veriler": [
+                {"gun": "1", "ziyaretci": 5000},
+                {"gun": "5", "ziyaretci": 7000},
+                {"gun": "10", "ziyaretci": 6500},
+                {"gun": "15", "ziyaretci": 8000},
+                {"gun": "20", "ziyaretci": 7500},
+                {"gun": "25", "ziyaretci": 9000},
+                {"gun": "30", "ziyaretci": 8500}
+            ]
+        }
+    },
+    "reklam_gelirleri": {
+        "toplam_gelir": 25489,
+        "hedef_tamamlanma": 75,
+        "aylik_artis": 18,
+        "gelir_detaylari": {
+            "banner": {
+                "gelir": 12345,
+                "gosterim": 125000,
+                "ctr": 2.5,
+                "aylik_veriler": [
+                    {"ay": "Oca", "gelir": 5000},
+                    {"ay": "Şub", "gelir": 5500},
+                    {"ay": "Mar", "gelir": 6000},
+                    {"ay": "Nis", "gelir": 5800},
+                    {"ay": "May", "gelir": 6200},
+                    {"ay": "Haz", "gelir": 6500}
+                ]
+            },
+            "video": {
+                "gelir": 8765,
+                "izlenme": 50000,
+                "tamamlanma_orani": 75,
+                "aylik_veriler": [
+                    {"ay": "Oca", "gelir": 3000},
+                    {"ay": "Şub", "gelir": 3200},
+                    {"ay": "Mar", "gelir": 3500},
+                    {"ay": "Nis", "gelir": 3800},
+                    {"ay": "May", "gelir": 4000},
+                    {"ay": "Haz", "gelir": 4200}
+                ]
+            },
+            "native": {
+                "gelir": 4379,
+                "etkilesim": 15000,
+                "donusum_orani": 3.2,
+                "aylik_veriler": [
+                    {"ay": "Oca", "gelir": 1500},
+                    {"ay": "Şub", "gelir": 1600},
+                    {"ay": "Mar", "gelir": 1800},
+                    {"ay": "Nis", "gelir": 1700},
+                    {"ay": "May", "gelir": 1900},
+                    {"ay": "Haz", "gelir": 2000}
+                ]
+            }
+        }
+    },
+    "son_guncelleme": "2024-03-20T15:30:00Z"
+} 

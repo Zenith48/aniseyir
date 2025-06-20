@@ -1,0 +1,104 @@
+/* Large devices (desktops) */
+@media (min-width: 992px) {
+    .navbar-collapse {
+        display: flex !important;
+        flex-basis: auto;
+    }
+
+    .search-container {
+        width: 300px;
+    }
+}
+
+/* Medium devices (tablets) */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--nav-bg);
+        padding: 1rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .search-container {
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+
+    .user-menu {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .user-menu .btn {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+}
+
+/* Small devices (landscape phones) */
+@media (max-width: 767.98px) {
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    .nav-link {
+        padding: 0.375rem 0.75rem;
+    }
+
+    .search-container {
+        min-width: unset;
+    }
+}
+
+/* Extra small devices (phones) */
+@media (max-width: 575.98px) {
+    .navbar {
+        padding: 0.375rem 0.75rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+
+    .navbar-toggler {
+        padding: 0.25rem;
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+    }
+
+    .search-input {
+        padding: 0.375rem 0.75rem;
+    }
+
+    .user-menu .btn {
+        padding: 0.25rem 0.75rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Handle navbar height spacing */
+body {
+    padding-top: 60px; /* Adjust this value based on your navbar height */
+}
+
+/* Fix for iOS Safari overscroll */
+html {
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fix for mobile navigation scrolling */
+.navbar-collapse.show {
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+}

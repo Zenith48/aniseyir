@@ -1,0 +1,57 @@
+/* Reklam Alanları */
+:root{
+    --darker-color: #141414;
+}
+
+.ad-space {
+    width: 20%;
+    background-color: var(--darker-color) !important;
+    padding: 20px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    text-align: center;
+    /* border: 2px dashed var(--secondary-color); */
+}
+
+.ad-space::before{
+    background-color: var(--darker-color) !important;
+}
+
+.ad-space.left {
+    left: 0;
+}
+
+.ad-space.right {
+    right: 0;
+}
+
+.ad-space.bot {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0px;
+    width: 60%;
+    height: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    bottom: 0;
+    
+}
+
+/* Reklam alanları için */
+body.light-theme .ad-space,
+body.light-theme .ad-container {
+    background-color: var(--light-bg) !important;
+}
+
+.horizontal-ad{
+    background-color: var(--darker-color);
+    z-index: -1;
+}

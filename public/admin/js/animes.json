@@ -1,0 +1,42 @@
+{
+    "animes": [
+      {
+        "id": "attack-on-titan",
+        "name": "Attack on Titan",
+        "imageUrl": "https://example.com/aot.jpg",
+        "description": "İnsanlar ve devler arasındaki savaş...",
+        "addedAt": "2025-03-08T12:00:00Z",
+        "seasons": [
+          {
+            "seasonNumber": 1,
+            "episodes": [
+              { "episodeNumber": 1, "url": "https://abyss.to/aot-s1-e1", "addedAt": "2025-03-08T12:00:00Z" },
+              { "episodeNumber": 2, "url": "https://abyss.to/aot-s1-e2", "addedAt": "2025-03-08T12:10:00Z" }
+            ]
+          },
+          {
+            "seasonNumber": 2,
+            "episodes": [
+              { "episodeNumber": 1, "url": "https://abyss.to/aot-s2-e1", "addedAt": "2025-03-08T12:30:00Z" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "one-piece",
+        "name": "One Piece",
+        "imageUrl": "https://example.com/onepiece.jpg",
+        "description": "Luffy'nin korsan macerası...",
+        "addedAt": "2025-03-08T13:00:00Z",
+        "seasons": [
+          {
+            "seasonNumber": 1,
+            "episodes": [
+              { "episodeNumber": 1, "url": "https://abyss.to/onepiece-s1-e1", "addedAt": "2025-03-08T13:10:00Z" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+  

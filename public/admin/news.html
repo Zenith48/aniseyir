@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haberler - AniSeyir Admin</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Summernote CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        .news-image {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+        }
+        .news-card {
+            transition: transform 0.3s;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        .status-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        .summernote-container {
+            min-height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="assets/images/logo.png" alt="AniSeyir Logo" height="40">
+                AniSeyir Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="adminNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="stats.html">
+                            <i class="fas fa-chart-line"></i> İstatistikler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.html">
+                            <i class="fas fa-film"></i> Animeler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="news.html">
+                            <i class="fas fa-newspaper"></i> Haberler
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="text-light me-3">
+                        <i class="fas fa-user"></i> Admin
+                    </span>
+                    <a href="index.html" class="btn btn-outline-light">
+                        <i class="fas fa-external-link-alt"></i> Siteye Git
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ana İçerik -->
+    <div class="container-fluid mt-4">
+        <!-- Haber Yönetimi -->
+        <section id="haberler" class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Haber Yönetimi</h2>
+                <div class="d-flex gap-2">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="haberArama" placeholder="Haber ara...">
+                        <button class="btn btn-outline-secondary" type="button" id="haberAraBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#haberEkleModal">
+                        <i class="fas fa-plus"></i> Yeni Haber Ekle
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Haber Listesi -->
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Resim</th>
+                            <th>Başlık</th>
+                            <th>Kategori</th>
+                            <th>Yayın Tarihi</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><img src="https://picsum.photos/120/80" class="news-image" alt="Haber"></td>
+                            <td>Yeni Anime Sezonu Başlıyor!</td>
+                            <td>Anime Haberleri</td>
+                            <td>2024-03-20</td>
+                            <td><span class="badge bg-success">Yayında</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-warning me-1"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Haber Ekleme Modalı -->
+    <div class="modal fade" id="haberEkleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Yeni Haber Ekle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="haberEkleForm">
+                        <div class="mb-3">
+                            <label class="form-label">Haber Resmi</label>
+                            <input type="file" class="form-control" accept="image/*" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Haber Başlığı</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kategori</label>
+                            <select class="form-select" required>
+                                <option value="">Kategori Seçin</option>
+                                <option>Anime Haberleri</option>
+                                <option>Manga Haberleri</option>
+                                <option>Endüstri Haberleri</option>
+                                <option>Etkinlik Haberleri</option>
+                                <option>Diğer</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Haber İçeriği</label>
+                            <div class="summernote-container">
+                                <textarea id="haberIcerik" class="summernote"></textarea>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Etiketler</label>
+                            <input type="text" class="form-control" placeholder="Etiketleri virgülle ayırın">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="yayinla">
+                                <label class="form-check-label" for="yayinla">
+                                    Hemen Yayınla
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" form="haberEkleForm" class="btn btn-success">Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Haber Düzenleme Modalı -->
+    <div class="modal fade" id="haberDuzenleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Haber Düzenle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="haberDuzenleForm">
+                        <input type="hidden" id="duzenleHaberId">
+                        <div class="mb-3">
+                            <label class="form-label">Mevcut Resim</label>
+                            <img id="mevcutHaberResim" src="" alt="Haber Resmi" class="img-thumbnail d-block mb-2" style="height: 100px;">
+                            <label class="form-label">Yeni Resim (Opsiyonel)</label>
+                            <input type="file" class="form-control" accept="image/*">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Haber Başlığı</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kategori</label>
+                            <select class="form-select" required>
+                                <option value="">Kategori Seçin</option>
+                                <option>Anime Haberleri</option>
+                                <option>Manga Haberleri</option>
+                                <option>Endüstri Haberleri</option>
+                                <option>Etkinlik Haberleri</option>
+                                <option>Diğer</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Haber İçeriği</label>
+                            <div class="summernote-container">
+                                <textarea id="duzenleHaberIcerik" class="summernote"></textarea>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Etiketler</label>
+                            <input type="text" class="form-control" placeholder="Etiketleri virgülle ayırın">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="duzenleYayinda">
+                                <label class="form-check-label" for="duzenleYayinda">
+                                    Yayında
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" form="haberDuzenleForm" class="btn btn-success">Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS ve Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Summernote JS -->
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>
+
+    <!-- Haber Yönetimi JavaScript -->
+    <script>
+        // Sayfa yüklendiğinde
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Haber verilerini yükle
+            await loadNewsData();
+            
+            // Form event listener'ları
+            setupFormListeners();
+            
+            // Arama fonksiyonalitesi
+            setupSearchFunctionality();
+        });
+
+        // Haber verilerini yükleme
+        async function loadNewsData() {
+            try {
+                // LocalStorage'dan verileri al veya varsayılan değerleri kullan
+                let data = JSON.parse(localStorage.getItem('newsData')) || {
+                    meta: {
+                        son_guncelleme: new Date().toISOString(),
+                        toplam_haber: 0
+                    },
+                    kategoriler: [
+                        "Anime Haberleri",
+                        "Manga Haberleri",
+                        "Endüstri Haberleri",
+                        "Etkinlik Haberleri",
+                        "Diğer"
+                    ],
+                    haberler: []
+                };
+                
+                // Haber tablosunu güncelle
+                updateNewsTable(data.haberler);
+                
+                // Kategorileri güncelle
+                updateCategories(data.kategoriler);
+                
+                // Meta bilgilerini güncelle
+                updateMetaInfo(data.meta);
+            } catch (error) {
+                console.error('Haber verileri yüklenirken hata:', error);
+                alert('Haber verileri yüklenirken bir hata oluştu!');
+            }
+        }
+
+        // Haber verilerini kaydetme
+        async function saveNewsData(data) {
+            try {
+                // Verileri localStorage'a kaydet
+                localStorage.setItem('newsData', JSON.stringify(data));
+                
+                // Sayfayı yenile
+                await loadNewsData();
+                return true;
+            } catch (error) {
+                console.error('Veriler kaydedilirken hata:', error);
+                alert('Veriler kaydedilirken bir hata oluştu!');
+                return false;
+            }
+        }
+
+        // Form event listener'larını ayarlama
+        function setupFormListeners() {
+            // Haber ekleme formu
+            document.getElementById('haberEkleForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                try {
+                    // Form verilerini al
+                    const formData = new FormData(this);
+                    const resimDosyasi = formData.get('resim');
+                    
+                    // Resmi yükle ve URL'ini al
+                    let resimUrl = 'https://picsum.photos/200/300';
+                    if (resimDosyasi) {
+                        const resimResponse = await fetch('/api/upload', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        if (!resimResponse.ok) {
+                            throw new Error('Resim yüklenemedi');
+                        }
+                        const resimData = await resimResponse.json();
+                        resimUrl = resimData.url;
+                    }
+                    
+                    // Mevcut verileri al
+                    const response = await fetch('/data/news.json');
+                    if (!response.ok) {
+                        throw new Error('Veriler alınamadı');
+                    }
+                    const data = await response.json();
+
+                    // Yeni haber objesi oluştur
+                    const yeniHaber = {
+                        id: Date.now(),
+                        baslik: formData.get('baslik'),
+                        kategori: formData.get('kategori'),
+                        ozet: formData.get('ozet'),
+                        icerik: formData.get('icerik'),
+                        resim: resimUrl,
+                        yazar: 'Admin',
+                        etiketler: formData.get('etiketler').split(',').map(tag => tag.trim()),
+                        durum: formData.get('yayinla') ? 'Yayında' : 'Taslak',
+                        goruntulenme: 0,
+                        yorum_sayisi: 0,
+                        begeni_sayisi: 0,
+                        yayin_tarihi: new Date().toISOString(),
+                        guncelleme_tarihi: new Date().toISOString()
+                    };
+
+                    // Yeni haberi ekle
+                    data.haberler.push(yeniHaber);
+                    data.meta.toplam_haber = data.haberler.length;
+                    data.meta.son_guncelleme = new Date().toISOString();
+                    
+                    // Verileri kaydet
+                    if (await saveNewsData(data)) {
+                        // Modalı kapat
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('haberEkleModal'));
+                        modal.hide();
+                        
+                        // Formu temizle
+                        this.reset();
+                        
+                        // Başarı mesajı
+                        alert('Haber başarıyla eklendi!');
+                    }
+                } catch (error) {
+                    console.error('Haber eklenirken hata:', error);
+                    alert('Haber eklenirken bir hata oluştu!');
+                }
+            });
+
+            // Haber düzenleme formu
+            document.getElementById('haberDuzenleForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                try {
+                    const formData = new FormData(this);
+                    const haberId = parseInt(this.querySelector('#duzenleHaberId').value);
+                    
+                    // Resmi yükle ve URL'ini al
+                    let resimUrl = null;
+                    const resimDosyasi = formData.get('resim');
+                    if (resimDosyasi) {
+                        const resimResponse = await fetch('/api/upload', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        if (!resimResponse.ok) {
+                            throw new Error('Resim yüklenemedi');
+                        }
+                        const resimData = await resimResponse.json();
+                        resimUrl = resimData.url;
+                    }
+                    
+                    // Mevcut verileri al
+                    const response = await fetch('/data/news.json');
+                    if (!response.ok) {
+                        throw new Error('Veriler alınamadı');
+                    }
+                    const data = await response.json();
+                    const haberIndex = data.haberler.findIndex(h => h.id === haberId);
+                    
+                    if (haberIndex === -1) {
+                        throw new Error('Haber bulunamadı');
+                    }
+                    
+                    // Haber objesini güncelle
+                    data.haberler[haberIndex] = {
+                        ...data.haberler[haberIndex],
+                        baslik: formData.get('baslik'),
+                        kategori: formData.get('kategori'),
+                        ozet: formData.get('ozet'),
+                        icerik: formData.get('icerik'),
+                        etiketler: formData.get('etiketler').split(',').map(tag => tag.trim()),
+                        durum: formData.get('yayinda') ? 'Yayında' : 'Taslak',
+                        guncelleme_tarihi: new Date().toISOString()
+                    };
+
+                    // Yeni resim varsa güncelle
+                    if (resimUrl) {
+                        data.haberler[haberIndex].resim = resimUrl;
+                    }
+                    
+                    // Meta bilgisini güncelle
+                    data.meta.son_guncelleme = new Date().toISOString();
+                    
+                    // Verileri kaydet
+                    if (await saveNewsData(data)) {
+                        // Modalı kapat
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('haberDuzenleModal'));
+                        modal.hide();
+                        
+                        // Başarı mesajı
+                        alert('Haber başarıyla güncellendi!');
+                    }
+                } catch (error) {
+                    console.error('Haber güncellenirken hata:', error);
+                    alert('Haber güncellenirken bir hata oluştu!');
+                }
+            });
+        }
+
+        // Haber silme
+        async function deleteNews(id) {
+            if (confirm('Bu haberi silmek istediğinizden emin misiniz?')) {
+                try {
+                    // Mevcut verileri al
+                    const response = await fetch('/data/news.json');
+                    if (!response.ok) {
+                        throw new Error('Veriler alınamadı');
+                    }
+                    const data = await response.json();
+                    
+                    // Haberi sil
+                    data.haberler = data.haberler.filter(haber => haber.id !== id);
+                    
+                    // Meta bilgilerini güncelle
+                    data.meta.toplam_haber = data.haberler.length;
+                    data.meta.son_guncelleme = new Date().toISOString();
+                    
+                    // Verileri kaydet
+                    if (await saveNewsData(data)) {
+                        // Başarı mesajı
+                        alert('Haber başarıyla silindi!');
+                    }
+                } catch (error) {
+                    console.error('Haber silinirken hata:', error);
+                    alert('Haber silinirken bir hata oluştu!');
+                }
+            }
+        }
+
+        // Haber tablosunu güncelleme
+        function updateNewsTable(haberler) {
+            const tbody = document.querySelector('tbody');
+            tbody.innerHTML = '';
+            
+            haberler.forEach(haber => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${haber.id}</td>
+                    <td><img src="${haber.resim}" class="news-image" alt="${haber.baslik}"></td>
+                    <td>${haber.baslik}</td>
+                    <td>${haber.kategori}</td>
+                    <td>${new Date(haber.yayin_tarihi).toLocaleDateString('tr-TR')}</td>
+                    <td><span class="badge bg-${haber.durum === 'Yayında' ? 'success' : 'warning'}">${haber.durum}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-warning me-1" onclick="editNews(${haber.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteNews(${haber.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Kategorileri güncelleme
+        function updateCategories(kategoriler) {
+            const selects = document.querySelectorAll('select');
+            const kategoriHTML = kategoriler.map(kategori => 
+                `<option value="${kategori}">${kategori}</option>`
+            ).join('');
+            
+            selects.forEach(select => {
+                select.innerHTML = `<option value="">Kategori Seçin</option>${kategoriHTML}`;
+            });
+        }
+
+        // Meta bilgilerini güncelleme
+        function updateMetaInfo(meta) {
+            document.querySelector('.navbar-brand').textContent = 
+                `AniSeyir Admin (Son Güncelleme: ${new Date(meta.son_guncelleme).toLocaleString('tr-TR')})`;
+        }
+
+        // Haber arama
+        document.getElementById('haberAraBtn').addEventListener('click', function() {
+            const aramaMetni = document.getElementById('haberArama').value.toLowerCase();
+            const satirlar = document.querySelectorAll('tbody tr');
+            
+            satirlar.forEach(satir => {
+                const haberBaslik = satir.querySelector('td:nth-child(3)').textContent.toLowerCase();
+                const haberKategori = satir.querySelector('td:nth-child(4)').textContent.toLowerCase();
+                
+                if (haberBaslik.includes(aramaMetni) || haberKategori.includes(aramaMetni)) {
+                    satir.style.display = '';
+                } else {
+                    satir.style.display = 'none';
+                }
+            });
+        });
+
+        // Enter tuşu ile arama
+        document.getElementById('haberArama').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('haberAraBtn').click();
+            }
+        });
+    </script>
+</body>
+</html> 

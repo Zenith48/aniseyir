@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AniSeyir</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/utils.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="assets/images/logo.png" alt="AniSeyir Logo" height="40">
+                AniSeyir Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="adminNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="stats.html">
+                            <i class="fas fa-chart-line"></i> İstatistikler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="admin.html">
+                            <i class="fas fa-film"></i> Animeler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">
+                            <i class="fas fa-newspaper"></i> Haberler
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="text-light me-3">
+                        <i class="fas fa-user"></i> Admin
+                    </span>
+                    <a href="../index.html" class="btn btn-outline-light me-2" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Siteye Git
+                    </a>
+                    <button onclick="adminLogout()" class="btn btn-danger">
+                        <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ana İçerik -->
+    <div class="container-fluid mt-4">
+        <!-- Anime Yönetimi -->
+        <section id="animeler" class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Anime Yönetimi</h2>
+                <div class="d-flex gap-2">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="animeArama" placeholder="Anime ara...">
+                        <button class="btn btn-outline-secondary" type="button" id="animeAraBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#animeEkleModal">
+                        <i class="fas fa-plus"></i> Yeni Anime Ekle
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Anime Listesi Tablosu -->
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Eklenme Tarihi</th>
+                            <th>Resim</th>
+                            <th>Başlık</th>
+                            <th>Türler</th>
+                            <th>Yayın Yılı</th>
+                            <th>Yayın Durumu</th>
+                            <th>Sezon Sayısı</th>
+                            <th>Toplam Bölüm</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="animeListesiTbody">
+                        <!-- Data will be loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Anime Ekleme Modalı -->
+    <div class="modal fade" id="animeEkleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Yeni Anime Ekle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="animeEkleForm">
+                        <div class="mb-3">
+                            <label class="form-label">Anime Adı</label>
+                            <input type="text" class="form-control" name="ad" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Türler (virgülle ayırın)</label>
+                            <input type="text" class="form-control" name="turler" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Özet</label>
+                            <textarea class="form-control" name="aciklama" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Anime Resmi (URL)</label>
+                            <input type="text" class="form-control" name="resim" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Yayın Yılı</label>
+                            <input type="number" class="form-control" name="yayinYili" min="1900" max="2099">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Yayın Durumu</label>
+                            <select class="form-select" name="yayinDurumu">
+                                <option value="Devam Ediyor">Devam Ediyor</option>
+                                <option value="Tamamlandı">Tamamlandı</option>
+                                <option value="Ara Verildi">Ara Verildi</option>
+                                <option value="İptal Edildi">İptal Edildi</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Sezon ve Bölüm Ekleme -->
+                        <div class="mb-3">
+                            <label class="form-label">Sezonlar</label>
+                            <div id="sezonlarContainer" class="border rounded p-3 mb-2">
+                                <!-- Sezonlar dinamik olarak buraya eklenecek -->
+                            </div>
+                            <button type="button" class="btn btn-secondary" onclick="yeniSezonEkle()">
+                                <i class="fas fa-plus"></i> Yeni Sezon Ekle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" form="animeEkleForm" class="btn btn-primary">Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anime Düzenleme Modalı -->
+    <!-- Anime Düzenleme Modal -->
+<div class="modal fade" id="animeDuzenleModal" tabindex="-1">
+    <div class="modal-dialog modal-lg"> <!-- Changed to modal-lg for more space -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Anime Düzenle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="animeDuzenleForm">
+                    <input type="hidden" id="duzenleAnimeId">
+                    <div class="mb-3">
+                        <label class="form-label">Anime Adı</label>
+                        <input type="text" class="form-control" name="ad" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Türler (virgülle ayırın)</label>
+                        <input type="text" class="form-control" name="turler" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Özet</label>
+                        <textarea class="form-control" name="aciklama" rows="4" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mevcut Resim</label>
+                        <img id="mevcutResim" class="img-thumbnail d-block" style="max-width: 200px">
+                        <label class="form-label mt-2">Yeni Resim URL'si</label>
+                        <input type="text" class="form-control" name="resim" required>
+                    </div>
+                    
+                    <!-- Sezon ve Bölüm Düzenleme -->
+                    <div class="mb-3">
+                        <label class="form-label">Sezonlar</label>
+                        <div id="duzenleSezonlarContainer">
+                            <!-- Sezonlar buraya dinamik olarak eklenecek -->
+                        </div>
+                        <button type="button" class="btn btn-secondary mt-2" onclick="yeniSezonEkle('duzenleSezonlarContainer')">
+                            <i class="fas fa-plus"></i> Yeni Sezon Ekle
+                        </button>
+                    </div>
+                    <!-- Yeni alanları form içine ekleyin -->
+                    <div class="mb-3">
+                        <label for="yayinYili" class="form-label">Yayın Yılı</label>
+                        <input type="number" class="form-control" name="yayinYili" min="1900" max="2099">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="yayinDurumu" class="form-label">Yayın Durumu</label>
+                        <select class="form-select" name="yayinDurumu">
+                            <option value="Devam Ediyor">Devam Ediyor</option>
+                            <option value="Tamamlandı">Tamamlandı</option>
+                            <option value="Ara Verildi">Ara Verildi</option>
+                            <option value="İptal Edildi">İptal Edildi</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Güncelle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Firebase CDN'leri -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js"></script>
+
+   <!-- Firebase CDN'leri -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+
+<!-- Add this right after Firebase scripts -->
+<script src="../js/adminAuth.js"></script>
+<script>
+    // Check admin auth on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!checkAdminAuth()) {
+            window.location.href = '../login.html';
+        }
+    });
+</script>
+
+<!-- Mevcut Firebase yapılandırmasından sonra ve admin panel JavaScript'inden önce ekleyin -->
+<script src="js/admin.js"></script>
+
+
+
+<!-- JavaScript kodunu güncelleyelim -->
+<script>
+// ...existing code...
+
+function yeniBolumEkle(button) {
+    const sezonDiv = button.closest('.sezon-grup');
+    const bolumsayisi = sezonDiv.querySelectorAll('.bolum-grup').length + 1;
+    
+    const yeniBolum = `
+        <div class="bolum-grup mb-2">
+            <div class="input-group mb-2">
+                <span class="input-group-text">Bölüm ${bolumsayisi}</span>
+                <input type="text" class="form-control" placeholder="Bölüm başlığı">
+            </div>
+            <div class="fansub-container">
+                <div class="fansub-grup mb-2">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Fansub adı (örn: Anime Türk)">
+                        <textarea class="form-control" placeholder="Video iframe kodunu buraya yapıştırın" style="min-height: 38px;"></textarea>
+                        <button type="button" class="btn btn-danger btn-sm remove-fansub"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-info btn-sm add-fansub">
+                    <i class="fas fa-plus"></i> Yeni Fansub Ekle
+                </button>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm remove-bolum mt-2">
+                <i class="fas fa-times"></i> Bölümü Sil
+            </button>
+        </div>
+    `;
+    
+    sezonDiv.querySelector('.bolumler-container').insertAdjacentHTML('beforeend', yeniBolum);
+    setupFansubHandlers(sezonDiv.querySelector('.bolum-grup:last-child'));
+}
+
+function setupFansubHandlers(bolumGrup) {
+    // Fansub ekleme
+    bolumGrup.querySelector('.add-fansub').addEventListener('click', function() {
+        const fansubContainer = this.closest('.fansub-container');
+        const yeniFansub = `
+            <div class="fansub-grup mb-2">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Fansub adı">
+                    <textarea class="form-control" placeholder="Video iframe kodunu buraya yapıştırın" style="min-height: 38px;"></textarea>
+                    <button type="button" class="btn btn-danger btn-sm remove-fansub"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+        `;
+        fansubContainer.insertAdjacentHTML('beforeend', yeniFansub);
+    });
+
+    // Fansub silme
+    bolumGrup.addEventListener('click', function(e) {
+        if (e.target.closest('.remove-fansub')) {
+            const fansubGrup = e.target.closest('.fansub-grup');
+            if (fansubGrup.parentElement.querySelectorAll('.fansub-grup').length > 1) {
+                fansubGrup.remove();
+            } else {
+                alert('En az bir fansub olmalıdır!');
+            }
+        }
+    });
+
+    // Bölüm silme
+    bolumGrup.querySelector('.remove-bolum').addEventListener('click', function() {
+        if (confirm('Bu bölümü silmek istediğinize emin misiniz?')) {
+            bolumGrup.remove();
+        }
+    });
+}
+
+// Sayfa yüklendiğinde mevcut bölümlere fansub handler'larını ekle
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.bolum-grup').forEach(setupFansubHandlers);
+});
+</script>
+
+<!-- Bootstrap JS ve Popper.js -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+
+
+</body>
+</html>

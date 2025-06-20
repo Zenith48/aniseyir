@@ -1,0 +1,280 @@
+/* Admin Panel Koyu Tema */
+:root {
+    --dark-bg: #1a1d21;
+    --darker-bg: #141618;
+    --card-bg: #242729;
+    --border-color: #2f3336;
+    --text-primary: #e9ecef;
+    --text-secondary: #adb5bd;
+    --accent-blue: #3b82f6;
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+    --accent-yellow: #f59e0b;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+}
+
+/* Navbar Stilleri */
+.navbar {
+    background-color: var(--darker-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    color: var(--text-primary) !important;
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--accent-blue) !important;
+}
+
+/* Kart Stilleri */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background-color: var(--darker-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Tablo Stilleri */
+.table {
+    color: var(--text-primary);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.table > :not(caption) > * > * {
+    border-bottom-color: var(--border-color);
+}
+
+/* Form Elemanları */
+.form-control, .form-select {
+    background-color: var(--darker-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--darker-bg);
+    border-color: var(--accent-blue);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+}
+
+/* Butonlar */
+.btn-primary {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.btn-success {
+    background-color: var(--accent-green);
+    border-color: var(--accent-green);
+}
+
+.btn-danger {
+    background-color: var(--accent-red);
+    border-color: var(--accent-red);
+}
+
+.btn-warning {
+    background-color: var(--accent-yellow);
+    border-color: var(--accent-yellow);
+}
+
+/* Modal Stilleri */
+.modal-content {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+}
+
+/* İstatistik Kartları */
+.stat-card {
+    background: linear-gradient(145deg, var(--card-bg), var(--darker-bg));
+    border: none;
+}
+
+.stat-card .card-body {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card .card-body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05));
+}
+
+/* Grafik Konteyner */
+.chart-container {
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+/* Badge Stilleri */
+.badge {
+    padding: 0.5em 0.8em;
+    font-weight: 500;
+}
+
+/* Summernote Editor */
+.note-editor.note-frame {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+.note-editor.note-frame .note-editing-area {
+    background-color: var(--darker-bg);
+}
+
+.note-toolbar {
+    background-color: var(--darker-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Özel Animasyonlar */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.stat-card:hover {
+    animation: pulse 1s infinite;
+}
+
+/* Scrollbar Stilleri */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Responsive Düzenlemeler */
+@media (max-width: 768px) {
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+    
+    .chart-container {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Tablo Responsive */
+.table-responsive {
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Input Group */
+.input-group-text {
+    background-color: var(--darker-bg);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+/* Alert Stilleri */
+.alert {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+/* Progress Bar */
+.progress {
+    background-color: var(--darker-bg);
+}
+
+/* Tooltip */
+.tooltip .tooltip-inner {
+    background-color: var(--darker-bg);
+    border: 1px solid var(--border-color);
+}
+
+/* Image Thumbnail */
+.img-thumbnail {
+    background-color: var(--darker-bg);
+    border-color: var(--border-color);
+}
+
+/* Search Input */
+.search-container {
+    position: relative;
+}
+
+.search-container .form-control {
+    padding-right: 2.5rem;
+}
+
+.search-container .search-icon {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+}
+
+/* Custom Switch */
+.form-switch .form-check-input {
+    background-color: var(--darker-bg);
+    border-color: var(--border-color);
+}
+
+.form-switch .form-check-input:checked {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+} 

@@ -1,0 +1,19 @@
+/* Genel Stil Tanımlamaları */
+:root {
+    --primary-color: #e0e0e0;     /* Ana metin rengi - yumuşak beyaz */
+    --secondary-color: #A31D1D;   /* Yumuşatılmış kırmızı */
+    --accent-color: #D84040;      /* Yumuşatılmış kırmızı */
+    --light-color: #1a1a1a;       /* Ana arka plan - yumuşak siyah */
+    --darker-color: #141414;      /* Daha koyu arka plan */
+    --card-bg: #222222;           /* Kart arka planı */
+    --hover-color: #2a2a2a;       /* Hover efektleri için */
+}
+
+:root{
+    --light-bg: #f3f3eb;
+    --light-primary-color: #ffffff;
+    --theme-switch-dark: #414141;
+    --theme-switch-light: #FFD700;
+    --div-bg: #770421;
+}
+

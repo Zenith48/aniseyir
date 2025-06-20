@@ -1,0 +1,261 @@
+/* İzleme Sayfası Stilleri */
+.watch-page .main-content {
+    width: 60%;
+    margin: 0 auto;
+    background-color: var(--darker-color);
+}
+
+.anime-watch-container {
+    margin-bottom: 3rem; /* Alt içerik ile reklam arasında boşluk */
+    border-bottom: 1px solid #eee; /* Opsiyonel: içerik ile reklamı ayıran çizgi */
+    padding-bottom: 2rem;
+}
+
+.anime-header h1 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.translators a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    
+}
+
+.translators {
+    text-align: center;
+    padding: 10px;
+    background: var(--darker-color);
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.translator-link {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.translator-link:hover {
+    background: var(--accent-color);
+    color: var(--text-color);
+}
+
+.translator-link.active {
+    background: var(--accent-color);
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 1280px; /* Maximum width for the video */
+    margin: 0 auto;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio (9 / 16 = 0.5625 or 56.25%) */
+    background: #000;
+}
+
+.video-container iframe,
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.translator-content {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    margin: 0 auto;
+}
+
+.episode-navigation .btn {
+    padding: 0.5rem 1.5rem;
+}
+
+.episodes-container {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 1rem;
+    height: 100%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.episode-list {
+    max-height: 500px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--secondary-color) transparent;
+}
+
+.episode-item {
+    display: block;
+    padding: 0.8rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    margin-bottom: 0.5rem;
+    background-color: var(--darker-color);
+}
+
+.episode-item:hover {
+    background-color: var(--hover-color);
+    color: var(--primary-color);
+}
+
+.episode-item.active {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.episode-number {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.episode-title {
+    display: block;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* Webkit scrollbar stilleri */
+.episode-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.episode-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.episode-list::-webkit-scrollbar-thumb {
+    background-color: var(--secondary-color);
+    border-radius: 3px;
+}
+
+/* Reklam Alanları - Watch Page */
+.watch-page .ad-space {
+    width: 20%;
+}
+
+/* Responsive - Watch Page */
+@media (max-width: 1200px) {
+    .watch-page .ad-space {
+        display: none;
+    }
+    
+    .watch-page .main-content {
+        width: 100%;
+    }
+}
+
+
+/* Active states */
+.nav-link.active,
+.episode-item.active,
+.translators a.active {
+    color: var(--primary-color) !important;
+    background-color: var(--secondary-color) !important;
+    border-radius: 4px;
+}
+
+/* Season filter styles */
+.season-filter {
+    margin-bottom: 1rem;
+}
+
+.season-select {
+    width: 100%;
+    padding: 0.5rem;
+    background-color: var(--darker-color);
+    color: var(--primary-color);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+}
+
+.episodes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.translator-content {
+    display: none;
+}
+
+.translator-content.active {
+    display: block;
+}
+
+.translators a.active {
+    color: #007bff;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.recommendations-section {
+    background: var(--dark-bg);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+.recommendations-section h3 {
+    color: var(--text-color);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+.recommendations-section .anime-card {
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+.recommendations-section .anime-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Açık tema için bölüm listesi stilleri */
+body.light-theme .episode-list .episode-item {
+    background-color: var(--light-bg) !important;
+    color: black !important;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 0.8rem;
+    margin-bottom: 0.5rem;
+    /* Boyutları sabit tutmak için */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+body.light-theme .episode-list .episode-item:hover {
+    background-color: var(--div-bg) !important;
+    /* transform özelliğini kaldırdık */
+}
+
+body.light-theme .episodes-container {
+    background-color: var(--div-bg) !important;
+}
+
+body.light-theme .episode-list .episode-item .episode-title,
+body.light-theme .episode-list .episode-item .episode-number {
+    color: black !important;
+}
+
+/* Açık tema için anime başlık rengi */
+body.light-theme .anime-header h1 {
+    color: black !important;
+}

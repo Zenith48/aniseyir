@@ -1,0 +1,187 @@
+/* Reklam Alanı */
+.horizontal-ad {
+    background: #f8f9fa;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 10px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+@media (max-width: 1199.98px) {
+    .ad-space {
+        display: none;
+    }
+    
+    .horizontal-ad {
+        display: block;
+    }
+}
+
+/* Haber Kartları */
+.news-card {
+    background: var(--darker-color);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.news-content {
+    padding: 1.5rem;
+}
+
+.news-content h3 {
+    color: var(--light-color);
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.news-date {
+    color: #a0a0a0;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.news-excerpt {
+    color: #d4d4d4;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.news-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: #a0a0a0;
+}
+
+.news-category {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-weight: 500;
+}
+
+/* Haber Filtreleme Barı */
+.news-filter-nav {
+    background: var(--darker-color);
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.news-filter-nav .nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 1rem;
+}
+
+.news-filter-nav .nav::-webkit-scrollbar {
+    display: none;
+}
+
+.news-filter-nav .nav-link {
+    color: var(--primary-color);
+    font-weight: 500;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.news-filter-nav .nav-link:hover {
+    color: var(--primary-color);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.news-filter-nav .nav-link.active {
+    color: #fff;
+    background-color: var(--secondary-color);
+}
+
+/* Sayfalama Stilleri */
+.pagination {
+    margin-top: 2rem;
+}
+
+.pagination .page-link {
+    background-color: var(--darker-color);
+    border-color: rgba(255,255,255,0.1);
+    color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--secondary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+.pagination .page-item.disabled .page-link {
+    background-color: var(--darker-color);
+    border-color: rgba(255,255,255,0.1);
+    color: #666;
+}
+
+/* Başlık Stili */
+.section-title {
+    color: var(--primary-color);
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* Haber Görünürlük Sınıfları */
+.news-item {
+    display: none;
+}
+
+.news-item.active {
+    display: block;
+}
+
+/* Animasyon */
+.fade-enter {
+    opacity: 0;
+}
+
+.fade-enter-active {
+    opacity: 1;
+    transition: opacity 300ms ease-in;
+}
+
+.fade-exit {
+    opacity: 1;
+}
+
+.fade-exit-active {
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+}
