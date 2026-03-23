@@ -1,15 +1,5 @@
-// Firebase yapılandırması
-const firebaseConfig = {
-    apiKey: "AIzaSyBXyYCsGzxhgeqWQbpvyPaFUZ1Gpf8B2vk",
-    authDomain: "aniseyir.firebaseapp.com",
-    projectId: "aniseyir",
-    storageBucket: "aniseyir.appspot.com",
-    messagingSenderId: "370778271281",
-    appId: "1:370778271281:web:f9fff503646f102405ef10"
-};
-
-// Firebase'i başlat
-firebase.initializeApp(firebaseConfig);
+// Firebase'i .env'den gelen runtime değerleriyle başlat
+initFirebaseFromEnv();
 const db = firebase.firestore();
 
 // Harfe göre anime verilerini getir
@@ -214,14 +204,18 @@ async function animeleriYukle() {
             return;
         }
 
-        // Her bir anime için kart HTML'i oluştur
-        const cards = snapshot.docs.map(doc => {
+        // DocumentFragment kullanarak performans optimize et - tek DOM operation
+        const fragment = document.createDocumentFragment();
+        const tempDiv = document.createElement('div');
+
+        snapshot.docs.forEach(doc => {
             const anime = {
                 id: doc.id,
                 ...doc.data()
             };
-            // createAnimeCard fonksiyonunu kullan
-            return `
+
+            // HTML template
+            tempDiv.innerHTML = `
                 <div class="col-12 col-sm-6 col-lg-4">
                     <div class="anime-card" data-anime-id="${anime.id}">
                         <div class="anime-actions">
@@ -233,7 +227,7 @@ async function animeleriYukle() {
                             </button>
                         </div>
                         <a href="anime-detail.html?id=${anime.id}" class="anime-link">
-                            <img src="${anime.resim}" alt="${anime.ad}">
+                            <img src="${anime.resim}" alt="${anime.ad}" loading="lazy" decoding="async">
                             <div class="anime-details">
                                 <p><strong>Tür:</strong> ${anime.turler.join(", ")}</p>
                                 <p><strong>Yayın Yılı:</strong> ${anime.yayinYili || 'Belirtilmemiş'}</p>
@@ -248,10 +242,17 @@ async function animeleriYukle() {
                     </div>
                 </div>
             `;
-        }).join('');
+            
+            // Fragment'a element ekle
+            const child = tempDiv.firstElementChild;
+            if (child) {
+                fragment.appendChild(child);
+            }
+        });
 
-        // Kartları sayfaya ekle
-        animeListesi.innerHTML = cards;
+        // Kartları sayfaya ekle - tek bir DOM operation
+        animeListesi.innerHTML = '';
+        animeListesi.appendChild(fragment);
 
     } catch (error) {
         console.error("Animeler yüklenirken hata oluştu:", error);
@@ -394,12 +395,10 @@ async function toggleFollow(animeId) {
 // Anime detaylarını yükle (anime-detail.html için)
 async function animeDetayYukle() {
     const urlParams = new URLSearchParams(window.location.search);
-    const animeId = urlParams.get('id');
-
+    
     try {
-        if (!animeId) {
-            throw new Error('Anime ID bulunamadı');
-        }
+        // ✅ FIX: Sanitize anime ID
+        const animeId = sanitizeAnimeId(urlParams.get('id'));
 
         const doc = await db.collection("animeler").doc(animeId).get();
         
@@ -409,8 +408,8 @@ async function animeDetayYukle() {
 
         const anime = doc.data();
         
-        // Update meta tags first
-        window.animeMetaManager.updateAnimeDetailMeta(anime);
+        // ✅ FIX: animeId parametresini geç
+        window.animeMetaManager.updateAnimeDetailMeta(anime, animeId);
 
         const animeDetailHTML = `
             <!-- Anime Detay Bilgileri -->
@@ -579,16 +578,28 @@ function showRecommendations(recommendations) {
     return recommendationsHTML;
 }
 
+// ✅ URL parameter validation function
+function sanitizeAnimeId(id) {
+    if (!id || typeof id !== 'string') {
+        throw new Error('Invalid anime ID: must be a non-empty string');
+    }
+    // Firestore doc ID'ler sadece a-z, 0-9, _, - karakterlerine izin verir
+    if (!/^[a-zA-Z0-9_-]+$/.test(id)) {
+        throw new Error('Invalid anime ID format');
+    }
+    return id;
+}
+
 // Add new function for watch page
 async function animeIzle() {
     try {
         const urlParams = new URLSearchParams(window.location.search);
-        const animeId = urlParams.get('id');
+        const animeId = sanitizeAnimeId(urlParams.get('id')); // ✅ FIX: Sanitize ID
         const sezonNo = parseInt(urlParams.get('sezon'));
         const bolumNo = parseInt(urlParams.get('bolum'));
 
-        if (!animeId || isNaN(sezonNo) || isNaN(bolumNo)) {
-            throw new Error('Geçersiz video linki!');
+        if (isNaN(sezonNo) || isNaN(bolumNo)) {
+            throw new Error('Geçersiz sezon veya bölüm numarası');
         }
 
         const doc = await db.collection("animeler").doc(animeId).get();
@@ -608,7 +619,8 @@ async function animeIzle() {
         }
 
         // Update meta tags first
-        window.animeMetaManager.updateWatchPageMeta(anime, sezonNo, bolumNo, bolum);
+        // ✅ FIX: animeId parametresini ekle
+        window.animeMetaManager.updateWatchPageMeta(anime, sezonNo, bolumNo, bolum, animeId);
 
         // Store current episode data
         window.currentAnimeData = {
@@ -726,27 +738,17 @@ async function animeIzle() {
     }
 }
 
-// Sayfa yüklendiğinde hangi sayfada olduğumuzu kontrol et ve ilgili fonksiyonu çalıştır
-document.addEventListener('DOMContentLoaded', function() {
-    const currentPage = window.location.pathname;
-    if (currentPage.includes('anime-detail.html')) {
-        animeDetayYukle();
-    } else if (currentPage.includes('watch.html')) {
-        animeIzle();
-    } else {
-        animeleriYukle();
-    }
-});
+// ✅ REMOVED: Duplicate DOMContentLoaded listener (consolidated version exists at line 906)
 
-// En son eklenen 5 animeyi yükle
+// En son eklenen 5 animeyi yükle - DocumentFragment ile optimize edilmiş
 function loadSidebarAnimes() {
     const container = document.getElementById('mostLikedContainer');
     if (!container) return;
 
     // En son eklenen 5 animeyi getir
     db.collection('animeler')
-        .orderBy("eklenmeTarihi", "desc") // Eklenme tarihine göre azalan sıralama
-        .limit(5) // Sadece ilk 5 sonuç
+        .orderBy("eklenmeTarihi", "desc")
+        .limit(5)
         .get()
         .then((snapshot) => {
             if (snapshot.empty) {
@@ -754,16 +756,19 @@ function loadSidebarAnimes() {
                 return;
             }
             
-            let html = '';
+            // DocumentFragment ile performans optimize et
+            const fragment = document.createDocumentFragment();
+            const tempDiv = document.createElement('div');
             let count = 0;
+
             snapshot.forEach(doc => {
-                if (count < 5) { // Ekstra kontrol
+                if (count < 5) {
                     const anime = doc.data();
-                    html += `
+                    tempDiv.innerHTML = `
                         <div class="col-12 mb-3">
                             <div class="anime-card">
                                 <a href="anime-detail.html?id=${doc.id}" class="anime-link">
-                                    <img src="${anime.resim}" alt="${anime.ad}">
+                                    <img src="${anime.resim}" alt="${anime.ad}" loading="lazy" decoding="async">
                                     <div class="anime-details">
                                         <p><strong>Tür:</strong> ${anime.turler.join(", ")}</p>
                                         <p><strong>Yayın Yılı:</strong> ${anime.yayinYili || 'Belirtilmemiş'}</p>
@@ -778,10 +783,18 @@ function loadSidebarAnimes() {
                             </div>
                         </div>
                     `;
+                    
+                    const child = tempDiv.firstElementChild;
+                    if (child) {
+                        fragment.appendChild(child);
+                    }
                     count++;
                 }
             });
-            container.innerHTML = html;
+
+            // Tek DOM operation'da ekle
+            container.innerHTML = '';
+            container.appendChild(fragment);
         })
         .catch(err => {
             console.error("Veriler yüklenirken hata:", err);
@@ -891,19 +904,25 @@ async function applyFilters() {
 }
 
 // Event listener'ları güncelle
+// ✅ CONSOLIDATED: Tek DOMContentLoaded listener
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('Sayfa yüklendi');
     const currentPage = window.location.pathname;
-    console.log('Mevcut sayfa:', currentPage);
     
-    if (currentPage.endsWith('index.html') || currentPage.endsWith('/')) {
-        console.log('Ana sayfa tespit edildi, animeleriYukle() çağrılıyor');
-        animeleriYukle();
-        loadSidebarAnimes();
-    } else if (currentPage.includes('anime-detail.html')) {
+    // Initialize search
+    initializeSearch();
+    
+    if (currentPage.includes('anime-detail.html')) {
         animeDetayYukle();
     } else if (currentPage.includes('watch.html')) {
         animeIzle();
+    } else if (currentPage.endsWith('index.html') || currentPage.endsWith('/')) {
+        animeleriYukle();
+        loadSidebarAnimes();
+    }
+    
+    // Setup observer
+    if (window.animeMetaManager) {
+        window.animeMetaManager.setupAnimeListObserver();
     }
 });
 
@@ -957,53 +976,7 @@ async function getAnimeDataByGenres(genres, sortType = 'default') {
     }
 }
 
-document.addEventListener('DOMContentLoaded', async function() {
-    try {
-        // URL'den filtre parametresini al
-        const urlParams = new URLSearchParams(window.location.search);
-        const filterLetter = urlParams.get('filter') || 'Tümü';
-        const genres = urlParams.get('genres') ? urlParams.get('genres').split(',') : [];
-        const sortType = urlParams.get('sort') || 'default';
-
-        // Başlığı güncelle
-        const titleElement = document.getElementById('filtered-title');
-        let titleText = 'Tüm Animeler';
-
-        if (genres.length > 0) {
-            titleText = `"${genres.join(', ')}" türündeki animeler`;
-        } else if (filterLetter !== 'Tümü') {
-            titleText = `"${filterLetter}" harfi ile başlayan animeler`;
-        }
-
-        if (sortType === 'newest') {
-            titleText += ' (En Yeni)';
-        } else if (sortType === 'oldest') {
-            titleText += ' (En Eski)';
-        }
-
-        titleElement.textContent = titleText;
-
-        // Animeleri getir
-        const animes = genres.length === 0 ? await getAnimeData(filterLetter, sortType) : await getAnimeDataByGenres(genres, sortType);
-        
-        if (animes.length === 0) {
-            container.innerHTML = '<div class="col-12 text-center"><p>Bu türlere uygun anime bulunamadı.</p></div>';
-            return;
-        }
-
-        // Anime kartlarını oluştur
-        const animeCards = animes.map(anime => createAnimeCard(anime)).join('');
-        container.innerHTML = animeCards;
-
-        // Harf linklerine event listener ekle
-        setupLetterFilters();
-
-    } catch (error) {
-        console.error('Hata:', error);
-        document.querySelector('.row.g-2').innerHTML = 
-            '<div class="col-12 text-center"><p>Veriler yüklenirken bir hata oluştu.</p></div>';
-    }
-});
+// ✅ REMOVED: Duplicate DOMContentLoaded - consolidated above
 
 function applyFilters() {
     const selectedGenres = Array.from(document.querySelectorAll('.filter-options .form-check-input:checked')).map(input => input.value.toLowerCase());
@@ -1120,19 +1093,7 @@ async function initializeSearch() {
     });
 }
 
-// Sayfa yüklendiğinde arama işlevselliğini başlat
-document.addEventListener('DOMContentLoaded', function() {
-    initializeSearch();
-    const currentPage = window.location.pathname;
-    if (currentPage.includes('anime-detail.html')) {
-        animeDetayYukle();
-    } else if (currentPage.includes('watch.html')) {
-        animeIzle();
-    } else {
-        animeleriYukle();
-        loadSidebarAnimes();
-    }
-});
+// ✅ REMOVED: Duplicate DOMContentLoaded listener
 
 async function loadAnimeEpisode(animeId, sezonNo, bolumNo) {
     try {
@@ -1376,10 +1337,7 @@ function changeFansub(videoUrl, button, fansubAdi) {
     }
 }
 
-// Initialize observer when document is ready
-document.addEventListener('DOMContentLoaded', () => {
-    window.animeMetaManager.setupAnimeListObserver();
-});
+// ✅ REMOVED: setupAnimeListObserver is now called in consolidated DOMContentLoaded listener
 
 
 

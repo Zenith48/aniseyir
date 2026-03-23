@@ -9,6 +9,15 @@ body::before{
     background-color: var(--darker-color) !important;
 }
 
+/* Scroll performance optimization */
+.row.g-2 {
+    contain: layout style;
+}
+
+.container {
+    contain: layout style;
+}
+
 /* Tema Renk Ayarları */
 body {
     color: var(--primary-color);
@@ -145,8 +154,23 @@ body:not(.light-theme) *:not(.navbar, .navbar *) {
     max-height: 400px;
     overflow-y: auto;
     z-index: 1000;
-    backdrop-filter: blur(8px);
     background-color: rgba(33, 37, 41, 0.85);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+    .search-container .dropdown-menu {
+        backdrop-filter: blur(8px);
+    }
+    .search-dropdown {
+        backdrop-filter: blur(8px);
+    }
+}
+
+@media (max-width: 768px) {
+    .search-container .dropdown-menu,
+    .search-dropdown {
+        backdrop-filter: none;
+    }
 }
 
 /* Arama Dropdown Stilleri */
@@ -164,7 +188,6 @@ body:not(.light-theme) *:not(.navbar, .navbar *) {
     max-height: 400px;
     overflow-y: auto;
     z-index: 1000;
-    backdrop-filter: blur(8px);
     background-color: rgba(33, 37, 41, 0.85);
 }
 
@@ -279,7 +302,7 @@ body:not(.light-theme) *:not(.navbar, .navbar *) {
     position: absolute;
     top: 100%;
     left: 0;
-    width: 100%; /* Form genişliğinin tamamını kaplasın */
+    width: 100%;
     background: var(--card-bg);
     border: 2px solid var(--accent-color);
     border-top: none;
@@ -288,8 +311,19 @@ body:not(.light-theme) *:not(.navbar, .navbar *) {
     max-height: 400px;
     overflow-y: auto;
     z-index: 1000;
-    backdrop-filter: blur(8px);
     background-color: rgba(33, 37, 41, 0.85);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+    .filter-form-dropdown {
+        backdrop-filter: blur(8px);
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-form-dropdown {
+        backdrop-filter: none;
+    }
 }
 
 /* Arama input focus stilleri */
@@ -374,15 +408,36 @@ body:not(.light-theme) *:not(.navbar, .navbar *) {
 /* En Beğenilenler Bölümü Stilleri */
 .most-likes {
     margin-top: 20px;
+    padding: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.most-likes .sidebar-title {
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.most-likes #mostLikedContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .most-likes #mostLikedContainer {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 10px;
+    }
 }
 
 .most-likes .anime-card {
-    margin-bottom: 15px;
-    height: 200px;
+    margin-bottom: 0;
+    height: auto;
 }
 
 .most-likes .anime-card img {
-    height: 200px;
+    height: auto;
     object-fit: cover;
 }
 

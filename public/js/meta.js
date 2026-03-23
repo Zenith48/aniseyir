@@ -5,19 +5,27 @@ function updateMetaTags(filters = {}) {
     let pageTitle = 'AniSeyir - ';
     let description = '';
     let keywords = 'anime izle, anime, manga, japonya, anime bölümleri';
+    let ogUrl = 'https://aniseyir.web.app';  // Default URL
 
     if (search) {
         pageTitle += `"${search}" Arama Sonuçları`;
         description = `${search} için anime arama sonuçları - AniSeyir'de en güncel anime içerikleri`;
         keywords += `, ${search}, ${search} anime`;
+        // ✅ IMPROVED: URL'ye arama terimi ekle
+        ogUrl = `https://aniseyir.web.app/search/${generateSlug(search)}`;
     } else if (genres && genres.length > 0) {
         const genreList = genres.join(', ');
         pageTitle += `${genreList} Türündeki Animeler`;
         description = `${genreList} kategorisindeki en iyi animeler - AniSeyir'de ücretsiz izle`;
         keywords += `, ${genres.join(', ')}`;
+        // ✅ IMPROVED: URL'ye tür ekle
+        const genreSlug = genres.map(g => generateSlug(g)).join('-');
+        ogUrl = `https://aniseyir.web.app/genres/${genreSlug}`;
     } else if (letter && letter !== 'Tümü') {
         pageTitle += `"${letter}" Harfi ile Başlayan Animeler`;
         description = `${letter} harfi ile başlayan tüm animeler - AniSeyir'de animeleri keşfet`;
+        // ✅ IMPROVED: URL'ye harf ekle
+        ogUrl = `https://aniseyir.web.app/letter/${letter}`;
     } else {
         pageTitle += 'Tüm Animeler';
         description = 'En güncel anime izleme sitesi - Binlerce anime ve manga içeriği';
@@ -31,18 +39,21 @@ function updateMetaTags(filters = {}) {
             'highestRated': '(En Yüksek Puanlı)'
         }[sortType];
         if (sortText) pageTitle += ` ${sortText}`;
+        // ✅ IMPROVED: URL'ye sort parametresi ekle
+        ogUrl += `?sort=${sortType}`;
     }
 
     // Update meta tags
     document.title = pageTitle;
-    document.querySelector('meta[name="description"]').setAttribute('content', description);
-    document.querySelector('meta[name="keywords"]').setAttribute('content', keywords);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('meta[name="keywords"]')?.setAttribute('content', keywords);
 
     // Add Open Graph meta tags if they don't exist
     updateOrCreateMetaTag('og:title', pageTitle);
     updateOrCreateMetaTag('og:description', description);
     updateOrCreateMetaTag('og:type', 'website');
-    updateOrCreateMetaTag('og:url', window.location.href);
+    // ✅ IMPROVED: ogUrl kullan (window.location.href yerine)
+    updateOrCreateMetaTag('og:url', ogUrl);
     updateOrCreateMetaTag('og:site_name', 'AniSeyir');
 }
 
@@ -72,6 +83,28 @@ function setupAnimeListObserver() {
 
     const observer = new MutationObserver(callback);
     observer.observe(targetNode, config);
+}
+
+// ✅ HELPER: Slug generation (URL-safe anime name)
+function generateSlug(text) {
+    if (!text) return '';
+    return text
+        .toLowerCase()
+        .trim()
+        // Türkçe karakterleri düzelt
+        .replace(/ç/g, 'c')
+        .replace(/ğ/g, 'g')
+        .replace(/ı/g, 'i')
+        .replace(/ş/g, 's')
+        .replace(/ü/g, 'u')
+        .replace(/ö/g, 'o')
+        // Özel karakterleri sil
+        .replace(/[^\w\s-]/g, '')
+        // Boşlukları ve çoklu tire'leri eğik çizgi ile değiştir
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        // Başında ve sonunda tire varsa sil
+        .replace(/^-|-$/g, '');
 }
 
 // Add structured data for better SEO
@@ -106,28 +139,34 @@ function updateStructuredData() {
 }
 
 // Add new function for anime detail page
-function updateAnimeDetailMeta(anime) {
+function updateAnimeDetailMeta(anime, animeId) {
     if (!anime) return;
     
     const pageTitle = `${anime.ad} | Türkçe Altyazılı HD - AniSeyir`;
     const description = anime.aciklama || `${anime.ad} animesini Türkçe altyazılı izle`;
-    const keywords = `${anime.ad}, ${anime.turler.join(', ')}, anime izle, türkçe altyazı`;
+    const keywords = `${anime.ad}, ${anime.turler?.join(', ') ?? 'anime'}, anime izle, türkçe altyazı`;
+    
+    // ✅ IMPROVED: Slug ile URL oluştur
+    const slug = generateSlug(anime.ad);
+    const ogUrl = animeId && slug
+        ? `https://aniseyir.web.app/${slug}/${animeId}`
+        : window.location.href;
 
     // Update basic meta tags
     document.title = pageTitle;
-    document.querySelector('meta[name="description"]').setAttribute('content', description);
-    document.querySelector('meta[name="keywords"]').setAttribute('content', keywords);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('meta[name="keywords"]')?.setAttribute('content', keywords);
 
     // Update OpenGraph tags
     updateOrCreateMetaTag('og:title', pageTitle);
     updateOrCreateMetaTag('og:description', description);
     updateOrCreateMetaTag('og:type', 'video.tv_show');
-    updateOrCreateMetaTag('og:image', anime.resim);
-    updateOrCreateMetaTag('og:url', window.location.href);
+    updateOrCreateMetaTag('og:image', anime.resim || '');
+    updateOrCreateMetaTag('og:url', ogUrl);
 }
 
 // Add new function for watch page meta
-function updateWatchPageMeta(anime, sezonNo, bolumNo, bolum) {
+function updateWatchPageMeta(anime, sezonNo, bolumNo, bolum, animeId) {
     if (!anime) return;
     
     // Create meta tags if they don't exist
@@ -144,22 +183,29 @@ function updateWatchPageMeta(anime, sezonNo, bolumNo, bolum) {
         }
     });
     
-    const bolumBaslik = bolum?.baslik || `${bolumNo}. Bölüm`;
+    // ✅ FIX: bolumBaslik'ü ÖNCE tanımla
+    const bolumBaslik = bolum?.baslik || bolum?.ad || `${bolumNo}. Bölüm`;
     const pageTitle = `${anime.ad} ${sezonNo}. Sezon ${bolumBaslik} İzle | AniSeyir`;
-    const description = `${anime.ad} ${sezonNo}. Sezon ${bolumBaslik} Türkçe altyazılı izle. ${anime.aciklama?.slice(0, 150)}...`;
-    const keywords = `${anime.ad}, ${anime.turler.join(', ')}, ${sezonNo}. sezon, ${bolumBaslik}, anime izle, türkçe altyazı`;
+    const description = `${anime.ad} ${sezonNo}. Sezon ${bolumBaslik} Türkçe altyazılı izle. ${anime.aciklama?.slice(0, 150) || ''}...`;
+    const keywords = `${anime.ad}, ${anime.turler?.join(', ') ?? 'anime'}, ${sezonNo}. sezon, ${bolumBaslik}, anime izle, türkçe altyazı`;
+
+    // ✅ IMPROVED: Slug ile URL oluştur
+    const slug = generateSlug(anime.ad);
+    const ogUrl = animeId && slug
+        ? `https://aniseyir.web.app/${slug}/${animeId}/sezon-${sezonNo}/bolum-${bolumNo}`
+        : window.location.href;
 
     // Update basic meta tags
     document.title = pageTitle;
-    document.querySelector('meta[name="description"]').setAttribute('content', description);
-    document.querySelector('meta[name="keywords"]').setAttribute('content', keywords);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('meta[name="keywords"]')?.setAttribute('content', keywords);
 
     // Update OpenGraph tags
     updateOrCreateMetaTag('og:title', pageTitle);
     updateOrCreateMetaTag('og:description', description);
     updateOrCreateMetaTag('og:type', 'video.episode');
     updateOrCreateMetaTag('og:image', anime.resim);
-    updateOrCreateMetaTag('og:url', window.location.href);
+    updateOrCreateMetaTag('og:url', ogUrl);
     
     // Add video series metadata
     updateOrCreateMetaTag('og:video:series', anime.ad);

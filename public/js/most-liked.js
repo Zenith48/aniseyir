@@ -2,20 +2,25 @@
 
 function createSidebarAnimeCard(doc) {
     const anime = doc.data();
+    const totalEpisodes = anime.sezonlar.reduce((total, sezon) => total + sezon.bolumler.length, 0);
     return `
-        <div class="col-12 mb-3">
-            <a href="/anime-detail.html?id=${doc.id}" class="text-decoration-none">
-                <div class="sidebar-anime-card bg-dark text-white">
-                    <div class="row g-0 align-items-center">
-                        <div class="col-4">
-                            <img src="${anime.resim}" alt="${anime.ad}" class="img-fluid rounded-start">
-                        </div>
-                        <div class="col-8">
-                            <div class="card-body py-2 px-3">
-                                <h5 class="card-title text-truncate mb-1">${anime.ad}</h5>
-                                <p class="card-text small text-truncate mb-1">${anime.turler ? anime.turler.join(', ') : 'Belirtilmemiş'}</p>
-                                <p class="card-text small mb-0">Bölüm: ${anime.sezonlar.reduce((total, sezon) => total + sezon.bolumler.length, 0)}</p>
-                                <p class="card-text small mb-0">Sezon: ${anime.sezonlar.length}</p>
+        <div class="col-12">
+            <a href="anime-detail.html?id=${doc.id}" class="anime-link" class="text-decoration-none">
+                <div class="sidebar-anime-card">
+                    <!-- Resim Container -->
+                    <div class="card-image-wrapper">
+                        <img src="${anime.resim}" alt="${anime.ad}" class="card-image" loading="lazy">
+                        <!-- Gradient Overlay -->
+                        <div class="card-overlay"></div>
+                    </div>
+                    <!-- Bilgi Container -->
+                    <div class="card-info">
+                        <h5 class="card-title">${anime.ad}</h5>
+                        <div class="card-meta">
+                            <p class="card-genre">${anime.turler ? anime.turler.join(', ') : 'Belirtilmemiş'}</p>
+                            <div class="card-stats">
+                                <span class="stat"><i class="fas fa-play-circle"></i> ${totalEpisodes}</span>
+                                <span class="stat"><i class="fas fa-video"></i> ${anime.sezonlar.length}S</span>
                             </div>
                         </div>
                     </div>
@@ -31,6 +36,8 @@ function loadSidebarAnimes() {
 
     try {
         db.collection('animeler')
+            .orderBy('eklenmeTarihi', 'desc')
+            .limit(5)
             .get()
             .then((snapshot) => {
                 if (snapshot.empty) {

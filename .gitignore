@@ -64,6 +64,9 @@ node_modules/
 
 # dotenv environment variables file
 .env
+.env.local
+.env.*.local
+public/js/runtime-env.js
 
 # dataconnect generated files
 .dataconnect

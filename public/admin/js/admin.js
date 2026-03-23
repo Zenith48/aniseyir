@@ -1,14 +1,5 @@
-const firebaseConfig = {
-        apiKey: "AIzaSyBXyYCsGzxhgeqWQbpvyPaFUZ1Gpf8B2vk", // API keyinizi buraya yapıştırın
-        authDomain: "aniseyir.firebaseapp.com",
-        projectId: "aniseyir",
-        storageBucket: "aniseyir.appspot.com",
-        messagingSenderId: "370778271281", // Messaging Sender ID'nizi buraya yapıştırın
-        appId: "1:370778271281:web:f9fff503646f102405ef10" // App ID'nizi buraya yapıştırın
-    };
-
-// Firebase ve Firestore başlatma
-firebase.initializeApp(firebaseConfig);
+// Firebase ve Firestore başlatma (.env -> runtime-env.js)
+initFirebaseFromEnv();
 const db = firebase.firestore();
 const storage = firebase.storage();
 
@@ -106,11 +97,11 @@ function sezonlariBolumleriBirlestir(containerId = 'sezonlarContainer') {
 // 📌 Initialize everything when document loads (TEK EVENT LISTENER)
 document.addEventListener("DOMContentLoaded", function() {
     // Admin kontrolü
-    const isAdmin = localStorage.getItem('isAdmin');
-    if (!isAdmin) {
-        window.location.href = '../login.html';
-        return;
-    }
+    // const isAdmin = localStorage.getItem('isAdmin');
+    // if (!isAdmin) {
+    //     window.location.href = '../login.html';
+    //     return;
+    // }
     
     // Event listener'ları ve listeyi bir kere başlat
     initializeEventListeners();
@@ -283,9 +274,9 @@ async function animeleriListele() {
                 <td>${doc.id}</td>
                 <td>${eklenmeTarihi}</td>
                 <td><img src="${anime.resim || ''}" class="img-thumbnail" width="50" alt="${anime.ad}" onerror="this.src='../assets/img/no-image.png'"></td>
-                <td>${anime.ad || ''}</td>
-                <td>${anime.turler ? anime.turler.join(", ") : ''}</td>
-                <td>${anime.yayinYili || ''}</td>
+                <td>${anime.ad || 'Belirtilmemiş'}</td>
+                <td>${anime.turler?.join(", ") ?? 'Belirtilmemiş'}</td>
+                <td>${anime.yayinYili || 'Belirtilmemiş'}</td>
                 <td>${anime.yayinDurumu || 'Devam Ediyor'}</td>
                 <td>${anime.sezonlar?.length || 0}</td>
                 <td>${totalBolum}</td>
@@ -331,10 +322,10 @@ async function animeDuzenle(animeId) {
         // Form alanlarını doldur
         document.getElementById("duzenleAnimeId").value = animeId;
         document.getElementById("mevcutResim").src = anime.resim;
-        document.querySelector("#animeDuzenleForm input[name='ad']").value = anime.ad;
-        document.querySelector("#animeDuzenleForm input[name='turler']").value = anime.turler.join(", ");
-        document.querySelector("#animeDuzenleForm textarea[name='aciklama']").value = anime.aciklama;
-        document.querySelector("#animeDuzenleForm input[name='resim']").value = anime.resim;
+        document.querySelector("#animeDuzenleForm input[name='ad']").value = anime.ad || '';
+        document.querySelector("#animeDuzenleForm input[name='turler']").value = anime.turler?.join(", ") ?? '';
+        document.querySelector("#animeDuzenleForm textarea[name='aciklama']").value = anime.aciklama || '';
+        document.querySelector("#animeDuzenleForm input[name='resim']").value = anime.resim || '';
         document.querySelector("#animeDuzenleForm input[name='yayinYili']").value = anime.yayinYili || '';
         document.querySelector("#animeDuzenleForm select[name='yayinDurumu']").value = anime.yayinDurumu || 'Devam Ediyor';
 

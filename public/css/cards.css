@@ -3,14 +3,18 @@
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     margin-bottom: 25px;
     background-color: var(--card-bg);
     border: 1px solid rgba(255,255,255,0.1);
     position: relative;
     aspect-ratio: 2/3;
     max-height: 360px;
-    position: relative;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+    contain: paint;
 }
 
 /* Bölüm Başlıkları */
@@ -24,6 +28,12 @@
 
 .anime-card:hover {
     transform: scale(1.03);
+}
+
+@media (max-width: 768px) {
+    .anime-card:hover {
+        transform: none;
+    }
 }
 
 .anime-card img {
@@ -51,7 +61,7 @@
     padding: 1rem;
     z-index: 1;
     opacity: 1;
-    transition: all 0.3s ease;
+    transition: opacity 0.3s ease;
 }
 
 .anime-info h3 {
@@ -69,15 +79,18 @@
     background: rgba(0,0,0,0.85);
     padding: 1.5rem;
     opacity: 0;
-    transition: all 0.3s ease;
+    transition: opacity 0.3s ease;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     padding-top: 3rem;
+    will-change: opacity;
+    pointer-events: none;
 }
 
 .anime-card:hover .anime-details {
     opacity: 1;
+    pointer-events: auto;
 }
 
 .anime-details p {
@@ -187,39 +200,122 @@
     padding: 0;
 }
 
-/* Sidebar Anime Kartları */
+/* Sidebar Anime Kartları - Dikey Düzen */
 .sidebar-anime-card {
     position: relative;
     width: 100%;
+    aspect-ratio: 2 / 3;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.277);
-    margin: 0;
-    color: #fff; /* Beyaz yazı */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    background: #1a1a1a;
 }
 
-.card-body {
-    color: #fff; /* Beyaz yazı */
+.sidebar-anime-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
 }
 
-.card-title, .card-text {
-    color: #fff; /* Beyaz yazı */
+/* Resim Wrapper */
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    overflow: hidden;
 }
 
 .card-image {
     width: 100%;
     height: 100%;
-    position: relative;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease;
 }
 
-.card-image img {
+.sidebar-anime-card:hover .card-image {
+    transform: scale(1.05);
+}
+
+/* Gradient Overlay */
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.9));
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* Bilgi Container */
+.card-info {
+    padding: 12px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.95));
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+}
+
+.card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card-genre {
+    font-size: 0.8rem;
+    color: #b3b3b3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+}
+
+.card-stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    font-size: 0.75rem;
+    color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.stat i {
+    font-size: 0.7rem;
 }
 
 .most-liked-anime-card:hover{
     transform: scale(1.03);
+}
+
+@media (max-width: 768px) {
+    .most-liked-anime-card:hover {
+        transform: none;
+    }
 }
 
 .anime-actions {
@@ -238,12 +334,23 @@
     font-size: 0.8rem;
     border-radius: 20px;
     background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: #fff;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+@supports (backdrop-filter: blur(5px)) {
+    .anime-actions button {
+        backdrop-filter: blur(5px);
+    }
+}
+
+@media (max-width: 768px) {
+    .anime-actions button {
+        backdrop-filter: none;
+    }
 }
 
 .anime-actions .btn-outline-danger {
@@ -265,6 +372,13 @@
 .anime-actions button:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+    .anime-actions button:hover {
+        transform: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
 }
 
 .anime-actions button.active {

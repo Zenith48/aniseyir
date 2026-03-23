@@ -4,12 +4,12 @@ import fs from "fs"; // JSON dosyasını okumak için
 
 // Firebase yapılandırması (Firebase Console'dan al)
 const firebaseConfig = {
-    apiKey: "AIzaSyBXyYCsGzxhgeqWQbpvyPaFUZ1Gpf8B2vk", // API keyinizi buraya yapıştırın
-    authDomain: "aniseyir.firebaseapp.com",
-    projectId: "aniseyir",
-    storageBucket: "aniseyir.appspot.com",
-    messagingSenderId: "370778271281", // Messaging Sender ID'nizi buraya yapıştırın
-    appId: "1:370778271281:web:f9fff503646f102405ef10" // App ID'nizi buraya yapıştırın
+    apiKey: process.env.FIREBASE_API_KEY,
+    authDomain: process.env.FIREBASE_AUTH_DOMAIN,
+    projectId: process.env.FIREBASE_PROJECT_ID,
+    storageBucket: process.env.FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID,
+    appId: process.env.FIREBASE_APP_ID
 };
 
 // Firebase'i başlat
